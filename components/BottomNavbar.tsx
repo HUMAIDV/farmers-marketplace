@@ -11,7 +11,7 @@ export default async function BottomNavbar() {
     const user = await getCurrentUser();
 
     return (
-        <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 mt-10">
+        <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 mt-10 text-[#285c38]">
             {!user && (
                 <div className="grid grid-cols-2 h-16">
 
@@ -20,7 +20,7 @@ export default async function BottomNavbar() {
                         <span className="text-[10px] font-semibold">Home</span>
                     </Link>
 
-                    <Link href="/products" className="flex flex-col items-center justify-center gap-1 text-gray-500">
+                    <Link href="/products" className="flex flex-col items-center justify-center gap-1">
                         <span className="text-xl"><MdExplore /></span>
                         <span className="text-[10px]">Explore</span>
                     </Link>
@@ -29,17 +29,17 @@ export default async function BottomNavbar() {
             {(user && user.role === 'farmer') && (
                 <div className="grid grid-cols-3 h-16">
 
-                    <Link href="/dashboard" className="flex flex-col items-center justify-center gap-1 text-gray-500">
+                    <Link href="/dashboard" className="flex flex-col items-center justify-center gap-1">
                         <span className="text-xl"><MdDashboard /></span>
                         <span className="text-[10px]">Dashboard</span>
                     </Link>
 
-                    <Link href="/products/create" className="flex flex-col items-center justify-center gap-1 text-gray-500">
+                    <Link href="/products/create" className="flex flex-col items-center justify-center gap-1">
                         <span className="text-xl"><MdAddCard /></span>
                         <span className="text-[10px]">Add Product</span>
                     </Link>
 
-                    <Link href="/products" className="flex flex-col items-center justify-center gap-1 text-gray-500">
+                    <Link href="/products" className="flex flex-col items-center justify-center gap-1">
                         <span className="text-xl"><MdExplore /></span>
                         <span className="text-[10px]">Marketplace</span>
                     </Link>
@@ -49,12 +49,12 @@ export default async function BottomNavbar() {
 
                 <div className="grid grid-cols-3 h-16">
 
-                    <Link href="/" className="flex flex-col items-center justify-center gap-1 text-gray-500">
+                    <Link href="/" className="flex flex-col items-center justify-center gap-1">
                         <span className="text-xl"><GoHomeFill /></span>
                         <span className="text-[10px] font-semibold">Home</span>
                     </Link>
 
-                    <Link href="/orders" className="flex flex-col items-center justify-center gap-1 text-gray-500">
+                    <Link href="/orders" className="flex flex-col items-center justify-center gap-1">
                         <span className="text-xl"><MdLibraryBooks /></span>
                         <span className="text-[10px]">My Orders</span>
                     </Link>

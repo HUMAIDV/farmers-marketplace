@@ -161,7 +161,7 @@ export default function CartSidebar() {
 
                     </ul>
                     <div className="fixed bottom-0 w-full py-4 pr-8 flex justify-center">
-                        <button className="bg-green-600 text-white py-2 rounded hover:bg-green-600 w-70 mx-auto cursor-pointer disabled:opacity-50" onClick={handleCheckout} disabled={checkoutLoading}>{checkoutLoading ? "Redirecting..." : ` Checkout | ₹${totalAmount}`}</button>
+                        <button className="rounded bg-[#285c38] shadow-lg text-white py-2 rounded w-70 mx-auto cursor-pointer shadow-green-900/20 transition hover:-translate-y-1 hover:bg-[#1e482b]disabled:opacity-50" onClick={handleCheckout} disabled={checkoutLoading}>{checkoutLoading ? "Redirecting..." : ` Checkout | ₹${totalAmount}`}</button>
                     </div>
                 </div>
             ) : (

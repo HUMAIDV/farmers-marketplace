@@ -20,7 +20,7 @@ export default function LogoutButton() {
 
   return (
     <>
-    <button onClick={handleLogout} className="btn hidden md:block">
+    <button onClick={handleLogout} className="btn border-2 border-[#285c38] bg-transparent hidden md:block ml-5">
       Logout
     </button>
     

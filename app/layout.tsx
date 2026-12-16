@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={poppins.className}>
-      <body className="min-h-full flex flex-col bg-[#f5f8ef]">
+      <body className="min-h-full flex flex-col bg-[#fafbf7]">
         {children}
       </body>
     </html>

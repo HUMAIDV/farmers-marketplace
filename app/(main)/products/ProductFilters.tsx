@@ -45,7 +45,7 @@ export default function ProductFilters() {
     }
 
     return (
-        <div className="flex flex-wrap items-center gap-3 my-5 sm:text-md text-xs">
+        <div className="flex flex-wrap items-center gap-3 my-5 sm:text-lg text-xs">
 
             <select
                 value={category}

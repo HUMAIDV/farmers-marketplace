@@ -22,7 +22,7 @@ export default function BottomLogoutButton() {
 
     return (
         <>
-            <button onClick={handleLogout} className="md:hidden flex flex-col items-center justify-center gap-1 text-gray-500">
+            <button onClick={handleLogout} className="md:hidden flex flex-col items-center justify-center gap-1">
                 <p className="text-xl"><IoMdLogOut /></p>
                 <p className="text-[10px]">Logout</p>
             </button>

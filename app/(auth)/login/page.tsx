@@ -72,10 +72,10 @@ export default function LoginPage() {
     router.back()
   }
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
+    <div className="flex min-h-screen items-center justify-center bg-white sm:bg-[#f5f8ef]">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md space-y-4 rounded-xl bg-white p-8 shadow"
+        className="w-full max-w-md space-y-4 rounded-xl bg-white p-8 sm:shadow"
       >
         <h1 className="text-2xl font-bold text-center">
           Welcome Back!
@@ -104,7 +104,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded bg-green-600 p-3 text-white hover:bg-green-700 disabled:opacity-50"
+          className="w-full rounded-xl bg-[#285c38] px-7 py-4 font-semibold text-white shadow-lg shadow-green-900/20 transition hover:-translate-y-1 hover:bg-[#1e482b] disabled:opacity-50"
         >
           {loading ? "Logging in..." : "Login"}
         </button>

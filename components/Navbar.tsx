@@ -35,7 +35,7 @@ async function Navlist() {
                 <div className="drawer-content flex flex-col">
 
                     {/* Navbar */}
-                    <div className="navbar bg-white w-full shadow-sm text-[#285c38] sm:px-10 fixed top-0 z-100">
+                    <div className="navbar bg-white w-full shadow-sm text-[#285c38] pr-5 sm:px-10 fixed top-0 z-100">
 
 
                         {/* Logo */}
@@ -66,6 +66,7 @@ async function Navlist() {
                                                         My Orders
                                                     </Link>
                                                 </li>
+
                                             </>
                                         )}
 
@@ -81,6 +82,8 @@ async function Navlist() {
                                                     <Link href="/products/create">
                                                         Add Product
                                                     </Link>
+                                                </li>
+                                                <li>
                                                 </li>
                                             </>
                                         )}
@@ -100,7 +103,6 @@ async function Navlist() {
 
                             </ul>
                         </div>
-                        <LogoutButton />
                         {user?.role === "buyer" && (
                             <div className="drawer drawer-end ml-5 max-w-fit">
 
@@ -113,12 +115,12 @@ async function Navlist() {
                                 <div className="drawer-content">
                                     <label
                                         htmlFor="my-drawer-5"
-                                        className="drawer-button btn rounded"
+                                        className="drawer-button cursor-pointer rounded hover:opacity-90 text-3xl"
                                     >
-                                        <FaCartShopping size={20} />
+                                        <FaCartShopping />
                                     </label>
                                     {cartCount > 0 && (
-                                        <span className="absolute -top-1 -right-1 bg-red-500 px-1 rounded-full text-xs">{cartCount}</span>
+                                        <span className="absolute -top-1 -right-1 border- border-red-500 px-1 rounded-full text-xs bg-white shadow-lg">{cartCount}</span>
                                     )}
                                 </div>
 
@@ -133,11 +135,13 @@ async function Navlist() {
                                         <li className="menu-title">
                                             Your Cart
                                         </li>
-
                                         <CartSidebar />
                                     </ul>
                                 </div>
                             </div>
+                        )}
+                        {user && (
+                            <LogoutButton />
                         )}
 
                     </div>
@@ -150,7 +154,7 @@ async function Navlist() {
 
 export default async function Navbar() {
     return (
-        <Suspense fallback={<p className="p-10 text-center text-gray-500">Loading User...</p>}>
+        <Suspense fallback={<p className="p-10 text-center text-gray-500 bg-transparent">Authenticating...</p>}>
             <Navlist />
         </Suspense>
     )
