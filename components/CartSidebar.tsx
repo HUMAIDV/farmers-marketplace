@@ -161,7 +161,7 @@ export default function CartSidebar() {
 
                     </ul>
                     <div className="fixed bottom-0 w-full py-4 pr-8 flex justify-center">
-                        <button className="rounded bg-[#285c38] shadow-lg text-white py-2 rounded w-70 mx-auto cursor-pointer shadow-green-900/20 transition hover:-translate-y-1 hover:bg-[#1e482b]disabled:opacity-50" onClick={handleCheckout} disabled={checkoutLoading}>{checkoutLoading ? "Redirecting..." : ` Checkout | ₹${totalAmount}`}</button>
+                        <button className="rounded bg-[#285c38] shadow-lg text-white py-2 rounded w-70 mx-auto cursor-pointer shadow-green-900/20 transition hover:-translate-y-1 hover:bg-[#1e482b] disabled:opacity-50" onClick={handleCheckout} disabled={checkoutLoading}>{checkoutLoading ? "Redirecting..." : ` Checkout | ₹${totalAmount}`}</button>
                     </div>
                 </div>
             ) : (
@@ -174,7 +174,7 @@ export default function CartSidebar() {
                             const drawer = document.getElementById('my-drawer-5') as HTMLInputElement | null;
                             if (drawer) drawer.checked = false;
                         }}
-                        className="mx-auto mt-4 block w-72 rounded bg-green-600 py-2 text-center font-medium text-white transition hover:bg-green-700"
+                        className="mx-auto mt-4 block w-72 rounded bg-[#285c38] shadow-lg py-2 text-center font-medium text-white transition hover:bg-[#1e482b]"
                     >
                         Continue Shopping
                     </Link>
