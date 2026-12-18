@@ -13,7 +13,7 @@ export default function CheckoutSuccessPage() {
 
       <Link
         href="/products"
-        className="rounded bg-[#285c38] shadow-lg text-white py-2 rounded w-70 mx-auto cursor-pointer shadow-green-900/20 transition hover:-translate-y-1 hover:bg-[#1e482b]"
+        className="rounded-xl bg-[#285c38] px-7 py-4 font-semibold text-white shadow-lg shadow-green-900/20 transition hover:-translate-y-1 hover:bg-[#1e482b]"
       >
         Continue Shopping
       </Link>
