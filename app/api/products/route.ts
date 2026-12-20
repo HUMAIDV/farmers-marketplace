@@ -3,6 +3,15 @@ import connectDB from "@/lib/db";
 import Product from "@/models/Product";
 import User from "@/models/User";
 import { getAuthUser } from "@/lib/auth";
+import Pusher from "pusher";
+
+const pusher = new Pusher({
+    appId: process.env.PUSHER_APP_ID!,
+    key: process.env.PUSHER_KEY!,
+    secret: process.env.PUSHER_SECRET!,
+    cluster: process.env.NEXT_PUBLIC_PUSHER_CLUSTER!,
+    useTLS: true,
+});
 
 export async function GET(request: Request) {
     try {
@@ -94,6 +103,10 @@ export async function POST(request: Request) {
             category,
             image,
             farmerId: authUser.userId,
+        });
+
+        await pusher.trigger("products", "product-updated", {
+            name: product.name,
         });
 
         return NextResponse.json(

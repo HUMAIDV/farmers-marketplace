@@ -34,7 +34,6 @@ export default function CartSidebar() {
                 setMessage(data.message || "Failed to fetch cart data");
             }
             setCartData(data.cart);
-            console.log("Cart", data.cart)
         } catch (error) {
             console.error("Error fetching cart data:", error);
             throw error;
@@ -174,7 +173,7 @@ export default function CartSidebar() {
                             const drawer = document.getElementById('my-drawer-5') as HTMLInputElement | null;
                             if (drawer) drawer.checked = false;
                         }}
-                        className="mx-auto mt-4 block w-72 rounded bg-[#285c38] shadow-lg py-2 text-center font-medium text-white transition hover:bg-[#1e482b]"
+                        className="mx-auto mt-4 block w-60 sm:w-72 rounded bg-[#285c38] shadow-lg py-2 text-center font-medium text-white transition hover:bg-[#1e482b]"
                     >
                         Continue Shopping
                     </Link>
