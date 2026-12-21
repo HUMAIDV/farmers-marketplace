@@ -18,11 +18,7 @@ export default async function Home() {
 
           {/* Left Content */}
           <div className="relative z-10">
-            <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-white px-4 py-2 text-sm font-medium text-green-800 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-green-500"></span>
-              Fresh from local farms
-            </span>
-
+            
             <h1 className="mt-7 sm:text-5xl text-4xl font-bold leading-[1.15] tracking-tight text-[#183b2a] sm:text-6xl lg:text-7xl">
               Good Food.
               <br />
