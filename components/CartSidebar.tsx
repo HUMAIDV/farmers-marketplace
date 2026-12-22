@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import Marquee from "react-fast-marquee";
+import { FaTruckLoading } from "react-icons/fa";
 import { FaCartShopping } from "react-icons/fa6";
-import { MdDelete } from "react-icons/md";
+import { MdDelete, MdFrontLoader } from "react-icons/md";
+import { TbMarquee } from "react-icons/tb";
 
 interface Cart {
     items: {
@@ -21,8 +24,8 @@ export default function CartSidebar() {
 
     const [cartData, setCartData] = useState<Cart>({ items: [] });
     const [message, setMessage] = useState("")
+    const [cartLoading, setCartLoading] = useState(false);
     const [checkoutLoading, setCheckoutLoading] = useState(false);
-
 
     async function fetchCartData() {
         try {
@@ -41,10 +44,11 @@ export default function CartSidebar() {
     }
 
     async function handleUpdateQuantity(productId: string, quantity: number) {
+        setCartLoading(true)
         try {
 
             if (quantity < 1) {
-                alert("Quantity must be at least 1");
+                setMessage("Quantity must be at least 1");
                 return;
             }
             const response = await fetch("/api/cart", {
@@ -60,10 +64,13 @@ export default function CartSidebar() {
         } catch (error) {
             console.error("Error updating cart:", error);
             throw error;
+        } finally {
+            setCartLoading(false)
         }
     }
 
     async function handleRemoveItem(productId: string) {
+        setCartLoading(true)
         try {
 
             const response = await fetch(`/api/cart`, {
@@ -79,7 +86,10 @@ export default function CartSidebar() {
         } catch (error) {
             console.error("Error deleting item from cart:", error);
             throw error;
+        } finally {
+            setCartLoading(false)
         }
+
     }
 
     async function handleCheckout() {
@@ -138,6 +148,7 @@ export default function CartSidebar() {
                                     </div>
                                 </div>
                                 <div className="flex space-y-2 w-full flex-row justify-between items-center">
+
                                     <p>Total: ₹{item.quantity * Number(item.productId?.price)}</p>
                                     <div className="flex gap-2">
                                         {item.quantity === 1 && (
@@ -145,10 +156,11 @@ export default function CartSidebar() {
                                                 <MdDelete className="w-4 h-4" />
                                             </button>
                                         )}
-
                                         <div className="flex items-center border rounded justify-between">
                                             <button onClick={() => handleUpdateQuantity(item.productId?._id, item.quantity - 1)} className="px-3 cursor-pointer">-</button>
-                                            <span className="border-x-1 px-3 p-1">{item.quantity}</span>
+                                            <span className="border-x-1 px-3 p-1">
+
+                                                {cartLoading ? (<FaTruckLoading />) : item.quantity}</span>
                                             <button onClick={() => handleUpdateQuantity(item.productId?._id, item.quantity + 1)} className="px-3 cursor-pointer">+</button>
                                         </div>
 
