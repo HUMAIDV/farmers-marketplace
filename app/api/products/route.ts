@@ -11,17 +11,12 @@ export async function GET(request: Request) {
         const { searchParams } = new URL(request.url);
 
         const category = searchParams.get("category");
-        const location = searchParams.get("location");
         const minPrice = searchParams.get("minPrice");
         const maxPrice = searchParams.get("maxPrice");
 
         const filter: Record<string, any> = {};
 
         if (category) filter.category = category;
-
-        if (location) {
-            filter.location = { $regex: location, $options: "i" };
-        }
 
         if (minPrice || maxPrice) {
             filter.price = {};

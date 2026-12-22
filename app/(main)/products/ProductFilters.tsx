@@ -12,10 +12,6 @@ export default function ProductFilters() {
         searchParams.get("category") || ""
     );
 
-    const [location, setLocation] = useState(
-        searchParams.get("location") || ""
-    );
-
     const [minPrice, setMinPrice] = useState(
         searchParams.get("minPrice") || ""
     );
@@ -28,7 +24,6 @@ export default function ProductFilters() {
         const params = new URLSearchParams();
 
         if (category) params.set("category", category);
-        if (location.trim()) params.set("location", location.trim());
         if (minPrice) params.set("minPrice", minPrice);
         if (maxPrice) params.set("maxPrice", maxPrice);
 
@@ -37,7 +32,6 @@ export default function ProductFilters() {
 
     function clearFilters() {
         setCategory("");
-        setLocation("");
         setMinPrice("");
         setMaxPrice("");
 
@@ -59,14 +53,6 @@ export default function ProductFilters() {
                 <option value="grains">Grains</option>
                 <option value="other">Other</option>
             </select>
-
-            <input
-                type="text"
-                placeholder="Farm location"
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                className="rounded border p-2"
-            />
 
             <input
                 type="number"

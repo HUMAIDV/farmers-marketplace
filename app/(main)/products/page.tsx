@@ -12,7 +12,6 @@ async function ProductsList({
 }: {
   searchParams: Promise<{
     category?: string;
-    location?: string;
     minPrice?: string;
     maxPrice?: string;
   }>;
@@ -27,13 +26,6 @@ async function ProductsList({
 
   if (params.category) {
     filter.category = params.category;
-  }
-
-  if (params.location) {
-    filter.location = {
-      $regex: params.location,
-      $options: "i",
-    };
   }
 
   if (params.minPrice || params.maxPrice) {
@@ -179,7 +171,6 @@ export default function ProductsPage({
 }: {
   searchParams: Promise<{
     category?: string;
-    location?: string;
     minPrice?: string;
     maxPrice?: string;
   }>;

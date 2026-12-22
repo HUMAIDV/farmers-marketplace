@@ -27,7 +27,7 @@ export default async function BottomNavbar() {
                 </div>
             )}
             {(user && user.role === 'farmer') && (
-                <div className="grid grid-cols-3 h-16">
+                <div className="grid grid-cols-4 h-16">
 
                     <Link href="/dashboard" className="flex flex-col items-center justify-center gap-1">
                         <span className="text-xl"><MdDashboard /></span>
@@ -43,6 +43,8 @@ export default async function BottomNavbar() {
                         <span className="text-xl"><MdExplore /></span>
                         <span className="text-[10px]">Marketplace</span>
                     </Link>
+                    <BottomLogoutButton />
+
                 </div>
             )}
             {(user && user.role === 'buyer') && (
